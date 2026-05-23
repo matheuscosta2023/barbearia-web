@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: barbearia-web
+    runtime: node
+    region: oregon
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /data/barbearia.db
+      - key: PORT
+        value: 3000
+    disk:
+      name: barbearia-db
+      mountPath: /data
+      sizeGB: 1

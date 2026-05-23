@@ -7,7 +7,11 @@ let dbPromise: ReturnType<typeof open> | null = null;
 
 export async function openDb() {
   if (!dbPromise) {
-    const dbPath = path.join(process.cwd(), 'barbearia.db');
+    const dbPath = process.env.DATABASE_PATH ?? path.join(process.cwd(), 'barbearia.db');
+    const dbDir = path.dirname(dbPath);
+    if (!fs.existsSync(dbDir)) {
+      fs.mkdirSync(dbDir, { recursive: true });
+    }
     dbPromise = open({
       filename: dbPath,
       driver: sqlite3.Database
